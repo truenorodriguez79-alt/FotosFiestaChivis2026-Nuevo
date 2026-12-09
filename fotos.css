@@ -1,0 +1,491 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --champagne: #F5EBDD;
+    --dorado: #D6B878;
+    --dorado-oscuro: #8C6B35;
+    --texto: #514432;
+    --blanco: #FFFCF7;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Georgia, serif;
+    background: linear-gradient(
+        135deg,
+        #F5EBDD,
+        #E6D5B8,
+        #F5EBDD
+    );
+    color: var(--texto);
+}
+
+.contenedor {
+    width: 100%;
+    max-width: 750px;
+    margin: auto;
+    padding: 45px 20px;
+}
+
+.encabezado {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.estrella {
+    color: var(--dorado-oscuro);
+    font-size: 35px;
+}
+
+.subtitulo {
+    margin-top: 12px;
+    color: var(--dorado-oscuro);
+    letter-spacing: 5px;
+    font-size: 12px;
+}
+
+h1 {
+    font-size: clamp(35px, 7vw, 55px);
+    color: var(--dorado-oscuro);
+    margin: 15px 0;
+}
+
+.separador {
+    color: var(--dorado);
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.descripcion {
+    max-width: 500px;
+    margin: auto;
+    line-height: 1.8;
+    font-size: 16px;
+}
+
+.tarjeta {
+    background: var(--blanco);
+    border: 1px solid #D6B878;
+    border-radius: 22px;
+    padding: 35px;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(100, 75, 35, 0.12);
+}
+
+.icono-camara {
+    width: 65px;
+    height: 65px;
+    margin: auto auto 15px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--champagne);
+    color: var(--dorado-oscuro);
+    font-size: 38px;
+}
+
+h2 {
+    color: var(--dorado-oscuro);
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+.instruccion {
+    font-size: 14px;
+    color: #827664;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.etiqueta {
+    display: block;
+    text-align: left;
+    font-size: 14px;
+    margin-bottom: 9px;
+}
+
+#nombre {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #DCCBAE;
+    border-radius: 10px;
+    font-size: 15px;
+    outline: none;
+    margin-bottom: 22px;
+    background: white;
+}
+
+#nombre:focus {
+    border-color: var(--dorado-oscuro);
+}
+
+.zona-subida {
+    min-height: 190px;
+    border: 2px dashed var(--dorado);
+    border-radius: 15px;
+    background: #FBF6ED;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 25px 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.zona-subida:hover {
+    background: var(--champagne);
+    border-color: var(--dorado-oscuro);
+}
+
+.icono-subida {
+    background: var(--dorado-oscuro);
+    color: white;
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    display: grid;
+    place-items: center;
+    font-size: 28px;
+}
+
+.zona-subida strong {
+    color: var(--dorado-oscuro);
+    font-size: 16px;
+}
+
+.zona-subida span:not(.icono-subida) {
+    font-size: 13px;
+    color: #827664;
+}
+
+.zona-subida small {
+    font-size: 11px;
+    color: #A18D6B;
+}
+
+.lista-archivos {
+    margin-top: 18px;
+    text-align: left;
+    font-size: 13px;
+}
+
+.archivo {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px;
+    margin-bottom: 7px;
+    background: #F5EBDD;
+    border-radius: 8px;
+    overflow-wrap: anywhere;
+}
+
+.archivo span:last-child {
+    white-space: nowrap;
+    color: var(--dorado-oscuro);
+}
+
+#botonSubir {
+    width: 100%;
+    padding: 17px;
+    margin-top: 25px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(
+        120deg,
+        #A88750,
+        #76572E
+    );
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#botonSubir:hover:not(:disabled) {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+}
+
+#botonSubir:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.progreso-contenedor {
+    margin-top: 22px;
+}
+
+.barra-fondo {
+    width: 100%;
+    height: 10px;
+    background: #E9DFD0;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.barra {
+    width: 0%;
+    height: 100%;
+    background: var(--dorado-oscuro);
+    transition: width 0.3s;
+}
+
+#estado {
+    margin-top: 10px;
+    font-size: 13px;
+}
+
+.mensaje {
+    margin-top: 15px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+footer {
+    text-align: center;
+    margin-top: 35px;
+    color: var(--dorado-oscuro);
+    line-height: 2;
+}
+
+footer small {
+    color: #927B56;
+}
+
+@media (max-width: 500px) {
+
+    .contenedor {
+        padding: 30px 13px;
+    }
+
+    .tarjeta {
+        padding: 23px 17px;
+    }
+
+    h2 {
+        font-size: 23px;
+    }
+
+    .descripcion {
+        font-size: 14px;
+    }
+
+}
+
+/* =====================================
+   ADAPTACIÓN UNIVERSAL DE DISPOSITIVOS
+===================================== */
+
+/* Evitar desbordamientos horizontales */
+html {
+    width: 100%;
+    min-height: 100%;
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    width: 100%;
+    min-width: 320px;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Imágenes y elementos */
+img,
+video,
+canvas,
+svg {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Contenedor principal */
+.contenedor {
+    width: 100%;
+    max-width: 750px;
+    padding-left: clamp(12px, 4vw, 30px);
+    padding-right: clamp(12px, 4vw, 30px);
+}
+
+/* Tarjeta */
+.tarjeta {
+    width: 100%;
+    min-width: 0;
+    padding: clamp(16px, 5vw, 35px);
+}
+
+/* Textos adaptables */
+h1 {
+    font-size: clamp(30px, 8vw, 55px);
+    overflow-wrap: anywhere;
+}
+
+h2 {
+    font-size: clamp(21px, 5vw, 27px);
+}
+
+.descripcion,
+.instruccion {
+    overflow-wrap: break-word;
+}
+
+/* Campos y botones */
+input,
+button,
+label {
+    max-width: 100%;
+}
+
+#nombre,
+#botonSubir {
+    width: 100%;
+    min-height: 48px;
+}
+
+/* Zona de subida */
+.zona-subida {
+    width: 100%;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    text-align: center;
+    padding: clamp(16px, 5vw, 25px);
+}
+
+/* Lista de archivos */
+.archivo {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.archivo span:first-child {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+/* =====================================
+   CELULARES PEQUEÑOS
+===================================== */
+
+@media (max-width: 360px) {
+
+    .contenedor {
+        padding: 22px 10px;
+    }
+
+    .tarjeta {
+        padding: 17px 12px;
+    }
+
+    .subtitulo {
+        letter-spacing: 3px;
+        font-size: 10px;
+    }
+
+    .zona-subida strong {
+        font-size: 14px;
+    }
+
+    .zona-subida span:not(.icono-subida) {
+        font-size: 12px;
+    }
+
+}
+
+/* =====================================
+   CELULARES
+===================================== */
+
+@media (min-width: 361px) and (max-width: 600px) {
+
+    .contenedor {
+        padding-top: 30px;
+    }
+
+    .tarjeta {
+        border-radius: 18px;
+    }
+
+    .descripcion {
+        font-size: 14px;
+    }
+
+}
+
+/* =====================================
+   TABLETS
+===================================== */
+
+@media (min-width: 601px) and (max-width: 900px) {
+
+    .contenedor {
+        max-width: 720px;
+    }
+
+    .tarjeta {
+        padding: 30px;
+    }
+
+}
+
+/* =====================================
+   COMPUTADORAS
+===================================== */
+
+@media (min-width: 901px) {
+
+    .contenedor {
+        max-width: 750px;
+    }
+
+    .tarjeta {
+        padding: 40px;
+    }
+
+}
+
+/* =====================================
+   PANTALLAS TÁCTILES
+===================================== */
+
+@media (hover: none) and (pointer: coarse) {
+
+    #botonSubir {
+        min-height: 54px;
+    }
+
+    .zona-subida {
+        min-height: 180px;
+        cursor: pointer;
+    }
+
+    input {
+        font-size: 16px;
+    }
+
+}
+
+/* =====================================
+   MODO PAISAJE
+===================================== */
+
+@media (max-height: 500px) and (orientation: landscape) {
+
+    .contenedor {
+        padding-top: 15px;
+    }
+
+    .encabezado {
+        margin-bottom: 20px;
+    }
+
+}

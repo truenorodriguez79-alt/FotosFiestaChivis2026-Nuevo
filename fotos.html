@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Nuestros Recuerdos 📸</title>
+
+    <link rel="stylesheet" href="fotos.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="fotos.js" defer></script>
+</head>
+
+<body>
+
+    <main class="contenedor">
+
+        <header class="encabezado">
+
+            <span class="estrella">✦</span>
+
+            <p class="subtitulo">UN DÍA ESPECIAL</p>
+
+            <h1>Nuestros Recuerdos</h1>
+
+            <div class="separador">✧</div>
+
+            <p class="descripcion">
+                Los mejores momentos merecen ser recordados.
+                Comparte las fotografías y videos que captures
+                durante nuestra celebración.
+            </p>
+
+        </header>
+
+        <section class="tarjeta">
+
+            <div class="icono-camara">♡</div>
+
+            <h2>Comparte tus momentos</h2>
+
+            <p class="instruccion">
+                Selecciona las fotografías y videos de tu celular.
+            </p>
+
+            <label for="nombre" class="etiqueta">
+                Tu nombre (opcional)
+            </label>
+
+            <input
+                type="text"
+                id="nombre"
+                placeholder="Escribe tu nombre..."
+                maxlength="60"
+            >
+
+            <input
+                type="file"
+                id="archivos"
+                accept="image/*,video/*"
+                multiple
+                hidden
+            >
+
+            <label for="archivos" class="zona-subida">
+
+                <span class="icono-subida">↑</span>
+
+                <strong>Seleccionar fotografías y videos</strong>
+
+                <span>
+                    Pulsa aquí para elegir archivos de tu galería.
+                </span>
+
+                <small>
+                    JPG · PNG · HEIC · MP4 · MOV
+                </small>
+
+            </label>
+
+            <div id="listaArchivos" class="lista-archivos"></div>
+
+            <button id="botonSubir" disabled>
+                SUBIR MIS RECUERDOS ✨
+            </button>
+
+            <div id="progreso" class="progreso-contenedor" hidden>
+
+                <div class="barra-fondo">
+                    <div id="barra" class="barra"></div>
+                </div>
+
+                <p id="estado">Preparando archivos...</p>
+
+            </div>
+
+            <p id="mensaje" class="mensaje"></p>
+
+        </section>
+
+        <footer>
+
+            <div>✧</div>
+
+            <p>Gracias por formar parte de nuestros recuerdos.</p>
+
+            <small>Con cariño ❤️</small>
+
+        </footer>
+
+    </main>
+
+</body>
+</html>
