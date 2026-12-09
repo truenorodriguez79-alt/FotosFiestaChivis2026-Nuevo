@@ -1,21 +1,24 @@
+
 // ======================================
 // CONFIGURACIÓN DE SUPABASE
 // ======================================
 
-const SUPABASE_URL = "PEGA_AQUI_TU_URL";
-const SUPABASE_KEY = "PEGA_AQUI_TU_CLAVE_PUBLICA";
+const SUPABASE_URL = "https://ijhhsvqmrwhcnyunnvqs.supabase.co";
+
+const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlqaGhzdnFtcndoY255dW5udnFzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY3ODM5NjcsImV4cCI6MjExMjM1OTk2N30.vKKn0JQoBR-vM5DOKtG0JE9R-7FpvlBucPOp_4tRxXs";
+
 const BUCKET = "recuerdos";
+const MAX_FILE_SIZE = 50 * 1024 * 1024;
 
 let clienteSupabase = null;
 
-if (
-    SUPABASE_URL !== "PEGA_AQUI_TU_URL" &&
-    SUPABASE_KEY !== "PEGA_AQUI_TU_CLAVE_PUBLICA"
-) {
+if (window.supabase) {
     clienteSupabase = window.supabase.createClient(
         SUPABASE_URL,
         SUPABASE_KEY
     );
+} else {
+    console.error("No se encontró la librería de Supabase.");
 }
 
 // ======================================
@@ -35,6 +38,17 @@ let archivosSeleccionados = [];
 let subiendo = false;
 
 // ======================================
+// COMPROBAR ELEMENTOS
+// ======================================
+
+if (
+    !selector || !lista || !boton ||
+    !mensaje || !progreso || !barra || !estado
+) {
+    console.error("Faltan elementos HTML necesarios.");
+} else {
+
+// ======================================
 // SELECCIONAR ARCHIVOS
 // ======================================
 
@@ -50,6 +64,12 @@ selector.addEventListener("change", () => {
         if (!esImagen && !esVideo) {
             mensaje.textContent =
                 "Solo puedes seleccionar fotografías y videos.";
+            return;
+        }
+
+        if (archivo.size > MAX_FILE_SIZE) {
+            mensaje.textContent =
+                `${archivo.name} supera el límite de 50 MB.`;
             return;
         }
 
@@ -80,12 +100,10 @@ function mostrarArchivos() {
         nombreArchivo.textContent = archivo.name;
 
         const peso = document.createElement("span");
-        peso.textContent = (
-            archivo.size / (1024 * 1024)
-        ).toFixed(2) + " MB";
+        peso.textContent =
+            (archivo.size / (1024 * 1024)).toFixed(2) + " MB";
 
         elemento.append(nombreArchivo, peso);
-
         lista.appendChild(elemento);
 
     });
@@ -95,8 +113,7 @@ function mostrarArchivos() {
 
     if (archivosSeleccionados.length > 0) {
         mensaje.textContent =
-            archivosSeleccionados.length +
-            " archivos seleccionados.";
+            `${archivosSeleccionados.length} archivos seleccionados.`;
     }
 
 }
@@ -115,7 +132,7 @@ async function subirArchivos() {
 
     if (!clienteSupabase) {
         mensaje.textContent =
-            "Primero debemos conectar Supabase.";
+            "No se pudo conectar con Supabase. Revisa la configuración.";
         return;
     }
 
@@ -141,16 +158,18 @@ async function subirArchivos() {
 
         try {
 
-            const extension =
-                archivo.name.split(".").pop().toLowerCase();
+            const extension = archivo.name.includes(".")
+                ? archivo.name.split(".").pop().toLowerCase()
+                : "";
 
-            const nombreSeguro = extension.replace(/[^a-z0-9]/g, "");
+            const extensionSegura =
+                extension.replace(/[^a-z0-9]/g, "");
 
-            const identificador =
-                crypto.randomUUID();
+            const identificador = crypto.randomUUID();
 
-            const ruta =
-                `${Date.now()}-${identificador}.${nombreSeguro}`;
+            const ruta = extensionSegura
+                ? `${identificador}.${extensionSegura}`
+                : identificador;
 
             const { error } = await clienteSupabase
                 .storage
@@ -168,9 +187,9 @@ async function subirArchivos() {
 
         } catch (error) {
 
-            console.error("Error al subir:", error);
+            console.error("Error al subir:", archivo.name, error);
 
-            errores.push(archivo.name);
+            errores.push(archivo);
 
         }
 
@@ -186,32 +205,30 @@ async function subirArchivos() {
     // RESULTADO
     // ==================================
 
+    archivosSeleccionados = errores;
+
     if (errores.length === 0) {
 
         mensaje.textContent =
             `¡Perfecto! Se subieron ${exitosos} archivos correctamente. ❤️`;
-
-        archivosSeleccionados = [];
-
-        mostrarArchivos();
 
         estado.textContent = "¡Subida completada!";
 
     } else {
 
         mensaje.textContent =
-            `Se subieron ${exitosos} archivos. Fallaron ${errores.length}.`;
+            `Se subieron ${exitosos} archivos. Fallaron ${errores.length}. Puedes reintentarlo.`;
 
         estado.textContent =
             "Algunos archivos no pudieron subirse.";
 
-        console.error("Archivos pendientes:", errores);
-
     }
 
-    subiendo = false;
+    mostrarArchivos();
 
-    boton.disabled =
-        archivosSeleccionados.length === 0;
+    subiendo = false;
+    boton.disabled = archivosSeleccionados.length === 0;
+
+}
 
 }
