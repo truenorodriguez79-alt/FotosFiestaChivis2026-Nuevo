@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -16,6 +17,7 @@
 
     <main class="contenedor">
 
+        <!-- ENCABEZADO -->
         <header class="encabezado">
 
             <span class="estrella">✦</span>
@@ -34,7 +36,11 @@
 
         </header>
 
-        <section class="tarjeta">
+        <!-- =================================
+             SECCIÓN PARA SUBIR RECUERDOS
+        ================================== -->
+
+        <section class="tarjeta" id="panelSubida">
 
             <div class="icono-camara">♡</div>
 
@@ -85,6 +91,16 @@
                 SUBIR MIS RECUERDOS ✨
             </button>
 
+            <!-- BOTÓN PARA ABRIR LA GALERÍA -->
+            <button
+                type="button"
+                id="botonGaleria"
+                class="boton-galeria"
+            >
+                VER FOTOS SUBIDAS 📸
+            </button>
+
+            <!-- PROGRESO DE SUBIDA -->
             <div id="progreso" class="progreso-contenedor" hidden>
 
                 <div class="barra-fondo">
@@ -99,11 +115,67 @@
 
         </section>
 
+        <!-- =================================
+             GALERÍA DE FOTOGRAFÍAS
+        ================================== -->
+
+        <section
+            class="tarjeta galeria"
+            id="panelGaleria"
+            hidden
+        >
+
+            <div class="icono-camara">♡</div>
+
+            <h2>Galería de recuerdos</h2>
+
+            <p class="instruccion">
+                Aquí puedes ver las fotografías que
+                han compartido todos los invitados.
+            </p>
+
+            <!-- CONTADOR DE FOTOGRAFÍAS -->
+            <p
+                id="contadorGaleria"
+                class="contador-galeria"
+            >
+                Cargando fotografías...
+            </p>
+
+            <!-- IMÁGENES COMPARTIDAS -->
+            <div
+                id="gridGaleria"
+                class="grid-galeria"
+            ></div>
+
+            <!-- MENSAJES DE LA GALERÍA -->
+            <p
+                id="mensajeGaleria"
+                class="mensaje"
+            ></p>
+
+            <!-- REGRESAR A LA SUBIDA -->
+            <button
+                type="button"
+                id="botonVolver"
+                class="boton-galeria"
+            >
+                ← VOLVER A SUBIR RECUERDOS
+            </button>
+
+        </section>
+
+        <!-- =================================
+             PIE DE PÁGINA
+        ================================== -->
+
         <footer>
 
             <div>✧</div>
 
-            <p>Gracias por formar parte de nuestros recuerdos.</p>
+            <p>
+                Gracias por formar parte de nuestros recuerdos.
+            </p>
 
             <small>Con cariño ❤️</small>
 
